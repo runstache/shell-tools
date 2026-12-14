@@ -56,6 +56,7 @@ The CLI contains three base commands:
 * bastion
 * creds
 * cp
+* secret
 
 ### Login
 
@@ -84,3 +85,11 @@ bezos creds my-profile
 ### CP
 
 The CP command will perform an S3 Copy operation but include the parameter __--exclude *.DS_Store__ in the operation automatically.
+
+### Secret
+
+The Secret Command with retrieve a Secret Value and parse the result through the JQ module. It requres a Secret Name and Profile to retrieve the information.
+
+```command
+bezos secret my-secret my-profile
+```

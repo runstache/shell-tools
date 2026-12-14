@@ -2,7 +2,7 @@
 
 _bezos() {
     _arguments -C \
-        '1:action:(login creds bastion list)' \
+        '1:action:(login creds bastion list secret)' \
         '2:cluster:_bezos_bastion' 
    
 }

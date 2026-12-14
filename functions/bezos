@@ -4,7 +4,7 @@ function bezos {
 
 
     # Available commands
-    allowedcommands=("login" "bastion" "creds" "cp" "list")
+    allowedcommands=("login" "bastion" "creds" "cp" "list" "secret")
 
     # Check if the variable is in the list
     found=false
@@ -20,6 +20,14 @@ function bezos {
         
     else
         echo "$awsaction is not a valid command"
+        return
+    fi
+
+    if [[ $awsaction == 'secret' ]]; then;
+        name=${2?:"Secret Name is required"}
+        profile=${3?:"Profile Name is required"}
+        echo "Secret Value: $name"
+        aws secretsmanager get-secret-value --secret-id "$name" --version-stage AWSCURRENT --query SecretString --output text --profile "$profile" | jq -r .
         return
     fi
 
